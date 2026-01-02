@@ -1,0 +1,152 @@
+:root{
+  --bg-1: #0f172a;
+  --bg-2: #0b1220;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #6c5ce7;
+  --accent-2: #00d4ff;
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* Global layout */
+*{box-sizing: border-box}
+body{
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: #e6edf3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Header */
+.header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  color: #fff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms;
+}
+.header:hover{transform: translateY(-3px); box-shadow: 0 18px 40px rgba(2,6,23,0.7)}
+
+.side-click{
+  display: flex;
+  gap: 20px;
+}
+.side-click span{
+  cursor: pointer;
+  color: #dfe7ff;
+  font-weight: 600;
+  position: relative;
+  transition: color 180ms, transform 180ms;
+}
+.side-click span:hover{color: var(--accent); transform: translateY(-3px)}
+.side-click span::after{
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px; background: transparent; transition: background 180ms;
+}
+.side-click span:hover::after{background: linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+.logo{
+  display:flex;align-items:center;justify-content:center;
+  padding: .4rem 1rem; border-radius: 8px;
+  background: linear-gradient(90deg, rgba(108,92,231,0.12), rgba(0,212,255,0.06));
+  color: #fff; font-weight:700; letter-spacing: .6px;
+  transition: transform 260ms, filter 260ms;
+}
+.logo:hover{transform: rotate(-2deg) scale(1.02); filter: drop-shadow(0 8px 24px rgba(108,92,231,0.22))}
+
+/* Filter */
+.filter{
+  display:flex; justify-content: space-between; align-items:center;
+  gap: 12px; padding: 16px; margin-top: 18px;
+  border-radius: 10px; background: var(--glass);
+}
+.filter h5{margin:0; color: #cfe0ff; font-weight:600}
+.filter select{
+  padding: 8px 12px; border-radius: 8px; border: none; background: rgba(255,255,255,0.04);
+  color: #e6edf3; font-weight:600; cursor:pointer; min-width:140px; padding-right: 36px;
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #e6edf3 50%), linear-gradient(135deg, #e6edf3 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+}
+.filter select:focus{outline: 3px solid rgba(0,212,255,0.08); outline-offset:4px}
+
+.next-btn:focus-visible{outline: 3px solid rgba(108,92,231,0.18); outline-offset: 4px}
+.next-btn:active{transform: translateY(0) skewX(0); box-shadow: 0 6px 18px rgba(108,92,231,0.12);}
+
+
+/* Product card */
+.productData{display:flex; justify-content:center; align-items:center; margin-top:26px}
+.product-card{
+  display:flex; flex-direction:column; align-items:center;
+  max-width:920px; width:100%; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 22px; border-radius: 14px; box-shadow: 0 12px 34px rgba(2,6,23,0.6);
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms;
+  transform-origin: center;
+  will-change: transform;
+  animation: pop-in 320ms cubic-bezier(.2,.9,.3,1);
+}
+.product-card:hover{transform: translateY(-8px) rotate(-0.8deg); box-shadow: 0 28px 60px rgba(2,6,23,0.75)}
+
+.products{display:flex; gap:24px; align-items:center; justify-content:center; flex-wrap:wrap}
+.products img{
+  width: 280px; height: 280px; object-fit: cover; border-radius: 12px;
+  transition: transform 260ms, filter 260ms; box-shadow: 0 12px 24px rgba(2,6,23,0.45);
+}
+.product-card:hover .products img{transform: scale(1.03) rotate(-1deg); filter: drop-shadow(0 14px 40px rgba(0,212,255,0.06))}
+
+.product-info{max-width:520px; text-align:left; color:#e6edf3}
+.product-title{margin:0 0 8px; font-size:1.6rem}
+.product-price{margin:0 0 12px; color:var(--accent); font-size:1.25rem}
+.product-desc{margin:0 0 12px; color:var(--muted); max-height:88px; overflow:hidden}
+.product-meta{margin:0; color:#9fb5de; font-weight:600}
+
+.next-btn{
+  margin-top:18px; padding:10px 20px; border-radius:10px; border:none; cursor:pointer;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2)); color: #fff; font-weight:700;
+  transition: transform 160ms, box-shadow 160ms;
+}
+.next-btn:hover{transform: translateY(-3px) skewX(-4deg); box-shadow: 0 10px 30px rgba(108,92,231,0.18)}
+.next-btn:active{transform: translateY(0) skewX(0)}
+
+/* small screens */
+@media (max-width:720px){
+  .products img{width: 200px; height:200px}
+  .product-info{max-width:100%}
+  .filter{flex-direction:column; align-items:flex-start}
+}
+
+/* Animations */
+@keyframes pop-in{from{opacity:0; transform: scale(.98) translateY(6px)} to{opacity:1; transform: scale(1) translateY(0)}}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .product-card, .header, .logo, .side-click span, .next-btn{transition: none !important; animation: none !important; transform: none !important}
+}
+
+/* small tweaks to keep older styles logical */
+.products p{margin:6px 0}
+
+/* Bag badge */
+.bag{position:relative; display:inline-flex; align-items:center; gap:8px}
+.badge{
+  display:inline-block; min-width:20px; height:20px; padding:0 6px; border-radius:12px; font-size:12px; font-weight:700;
+  background: linear-gradient(90deg, #ff6b6b, #ffb86b); color:#081219; box-shadow: 0 8px 20px rgba(255,107,107,0.12);
+  transform-origin:center; animation: pulse 1400ms ease-in-out infinite;
+}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* focus states for accessibility */
+.side-click span:focus{outline: 3px solid rgba(108,92,231,0.18); outline-offset: 4px}
+
